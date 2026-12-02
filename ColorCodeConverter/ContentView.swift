@@ -62,6 +62,19 @@ func show(isShow: Bool) -> Bool {
     return false
 }
 
+protocol Views {
+    
+    func GetCreatedColor() -> Void
+}
+
+struct ListShown: Views {
+    
+    func GetCreatedColor() -> Void {
+        
+    }
+}
+
+
 struct ContentView: View {
     
     
@@ -91,7 +104,18 @@ struct ContentView: View {
                 .padding()
         }
         
+        Group {
+            
+            let i = 0
         
+            HStack {
+                
+                Text("\(i + 1): Red")
+                Text("\(i + 2): Green")
+                Text("\(i + 3): Blue")
+                    .padding()
+            }
+        }
         
         Text("Hex Conversion App UI".uppercased()).foregroundColor(.white)
             .font(.title)
@@ -111,7 +135,7 @@ struct ContentView: View {
                 .padding()
                 .foregroundColor(.red)
         }
-    
+        
         else if (col.Get() == "blue") {
             
             Text("Your Current Version: v1.0.0")
@@ -190,13 +214,13 @@ struct ContentView: View {
             
             Spacer()
         }
-        
         VStack {
             
             Text(isReleased ? "Running: " +  String(isRunning) : "Not Running: " + String(isRunning))
                 .padding()
         }
     }
+    
 }
 
 #Preview {
