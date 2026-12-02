@@ -7,6 +7,24 @@ func convert() -> Int {
     return s
 }
 
+class NameOfCreator {
+    
+    @State var nameOfUser: String = "User of UI"
+    @State var isShowed: Bool = true
+    
+    init(iconUser: String, isShowing: Bool) {
+        
+        self.nameOfUser = iconUser
+        
+        self.isShowed = isShowing
+    }
+    
+    public func getName() -> String {
+        
+        return self.nameOfUser
+    }
+}
+
 func convertHexString(color: Int) -> String {
     
     return String(format: "%02x", color)
@@ -44,6 +62,7 @@ struct ContentView: View {
     var red: Int = convert()
     var green: Int = convert()
     var blue: Int = convert()
+    @State var name = NameOfCreator(iconUser: "Ryan", isShowing: true)
     
     @State var showUIEnable = true
     
@@ -54,6 +73,12 @@ struct ContentView: View {
     var body: some View {
         
         Spacer()
+        
+        VStack {
+            
+            Text(isReleased ? String(name.nameOfUser.uppercased()) : String("No User Found"))
+                .padding()
+        }
         
         
         
