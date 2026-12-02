@@ -7,6 +7,17 @@ func convert() -> Int {
     return s
 }
 
+class RandomnessColored {
+    
+    @State var color: [String] = ["red", "green", "blue"]
+
+    public func Get() -> String? {
+        
+        return self.color.randomElement()
+    
+    }
+}
+
 class NameOfCreator {
     
     @State var nameOfUser: String = "User of UI"
@@ -32,12 +43,12 @@ func convertHexString(color: Int) -> String {
 
 protocol APPDATA {
     
-    static func CVersion() -> String
+    func CVersion() -> String
 }
 
 struct UIData: APPDATA {
     
-    static public func CVersion() -> String {
+    public func CVersion() -> String {
         return "v1.0.0"
     }
 }
@@ -69,8 +80,8 @@ struct ContentView: View {
     @State private var isReleased: Bool = true
     
     
-    
     var body: some View {
+        
         
         Spacer()
         
@@ -90,11 +101,38 @@ struct ContentView: View {
                 .stroke(.white, lineWidth: 4)
             )
         
+        let col = RandomnessColored()
         
-        Text("Your Current Version: \(UIData.CVersion())")
-            .font(.title2)
-            .bold()
-            .padding()
+        if (col.Get() == "red") {
+            
+            Text("Your Current Version: v1.0.0")
+                .font(.title2)
+                .bold()
+                .padding()
+                .foregroundColor(.red)
+        }
+    
+        else if (col.Get() == "blue") {
+            
+            Text("Your Current Version: v1.0.0")
+                .font(.title2)
+                .bold()
+                .padding()
+                .foregroundColor(.blue)
+        }
+        
+        
+        else {
+            
+            if (col.Get() == "green") {
+                
+                Text("Your Current Version: v1.0.0")
+                    .font(.title2)
+                    .bold()
+                    .padding()
+                    .foregroundColor(.green)
+            }
+        }
         
         
         Text(isReleased ? "Show" : "Hide")
