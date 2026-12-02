@@ -37,6 +37,7 @@ struct ContentView: View {
     
     
     @State var colorR: Int = 0
+    @State var isRunning = true
     
     @State var colorG: Int = 0
     @State var colorB: Int = 0
@@ -48,9 +49,13 @@ struct ContentView: View {
     
     @State private var isReleased: Bool = true
     
-    var body: some View {
     
+    
+    var body: some View {
+        
         Spacer()
+        
+        
         
         Text("Hex Conversion App UI".uppercased()).foregroundColor(.white)
             .font(.title)
@@ -60,20 +65,22 @@ struct ContentView: View {
                 .stroke(.white, lineWidth: 4)
             )
         
-
+        
         Text("Your Current Version: \(UIData.CVersion())")
             .font(.title2)
             .bold()
             .padding()
         
+        
         Text(isReleased ? "Show" : "Hide")
-            
+        
+        
         HStack {
             
             Toggle(isOn: $isReleased) {
                 
                 if (isReleased) {
-                                        
+                    
                     HStack {
                         
                         Text("\(convertHexString(color: self.colorR))")
@@ -86,7 +93,6 @@ struct ContentView: View {
                 }
                 
             }}.toggleStyle(.checkbox)
-        
         
         Spacer()
         
@@ -120,6 +126,12 @@ struct ContentView: View {
             }
             
             Spacer()
+        }
+        
+        VStack {
+            
+            Text(isReleased ? "Running: " +  String(isRunning) : "Not Running: " + String(isRunning))
+                .padding()
         }
     }
 }
