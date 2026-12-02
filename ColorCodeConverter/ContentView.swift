@@ -22,37 +22,55 @@ struct ContentView: View {
     var red: Int = convert()
     var green: Int = convert()
     var blue: Int = convert()
-
+    
+    @State private var isReleased: Bool = true
+    
     var body: some View {
-
+        
+        
+        Spacer()
+        
+        Text(isReleased ? "Show" : "Hide")
+        Spacer()
+        
         HStack {
             
-            Text("\(convertHexString(color: self.colorR))")
-            Text("\(convertHexString(color: self.colorG))")
-            Text("\(convertHexString(color: self.colorB))")
-        }
+            Toggle(isOn: $isReleased) {
+                
+                if (isReleased) {
+                    HStack {
+                        
+                        Text("\(convertHexString(color: self.colorR))")
+                        Text("\(convertHexString(color: self.colorG))")
+                        Text("\(convertHexString(color: self.colorB))")
+                    }
+                }
+            }}.toggleStyle(.checkbox)
+        
+        
+        Spacer()
         
         HStack {
             
             Spacer()
-
+            
             Text("Color R: \(self.colorR)")
             
             Button("| Generate R |") {
-
+                
                 self.colorR = red
-            
+                
             }
-                        
-        
+            
+            
             Spacer()
-
+            
             Text("Color G: \(self.colorG)")
             
             Button("| Generate G |") {
-
+                
                 self.colorG = green
-                                
+                
             }
             
             Spacer()
@@ -60,13 +78,12 @@ struct ContentView: View {
             Text("Color B: \(self.colorB)")
             
             Button("| Generate B |") {
-
+                
                 self.colorB = blue
-                                
+                
             }
             
             Spacer()
-            
             
         }
         
