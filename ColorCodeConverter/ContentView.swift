@@ -12,6 +12,27 @@ func convertHexString(color: Int) -> String {
     return String(format: "%02x", color)
 }
 
+protocol APPDATA {
+    
+    static func CVersion() -> String
+}
+
+struct UIData: APPDATA {
+    
+    static public func CVersion() -> String {
+        return "v1.0.0"
+    }
+}
+
+func show(isShow: Bool) -> Bool {
+    
+    if (isShow) {
+        return true
+    }
+    
+    return false
+}
+
 struct ContentView: View {
     
     
@@ -23,28 +44,47 @@ struct ContentView: View {
     var green: Int = convert()
     var blue: Int = convert()
     
+    @State var showUIEnable = true
+    
     @State private var isReleased: Bool = true
     
     var body: some View {
-        
-        
+    
         Spacer()
+        
+        Text("Hex Conversion App UI".uppercased()).foregroundColor(.white)
+            .font(.title)
+            .bold()
+            .padding()
+            .overlay(RoundedRectangle(cornerRadius: 10)
+                .stroke(.white, lineWidth: 4)
+            )
+        
+
+        Text("Your Current Version: \(UIData.CVersion())")
+            .font(.title2)
+            .bold()
+            .padding()
         
         Text(isReleased ? "Show" : "Hide")
-        Spacer()
-        
+            
         HStack {
             
             Toggle(isOn: $isReleased) {
                 
                 if (isReleased) {
+                                        
                     HStack {
                         
                         Text("\(convertHexString(color: self.colorR))")
+                            .foregroundColor(Color.red)
                         Text("\(convertHexString(color: self.colorG))")
+                            .foregroundColor(Color.green)
                         Text("\(convertHexString(color: self.colorB))")
+                            .foregroundColor(Color.blue)
                     }
                 }
+                
             }}.toggleStyle(.checkbox)
         
         
@@ -54,39 +94,33 @@ struct ContentView: View {
             
             Spacer()
             
-            Text("Color R: \(self.colorR)")
+            Text("Color R: \(self.colorR)").foregroundColor(Color.red)
             
             Button("| Generate R |") {
                 
                 self.colorR = red
-                
             }
-            
             
             Spacer()
             
-            Text("Color G: \(self.colorG)")
+            Text("Color G: \(self.colorG)").foregroundColor(Color.green)
             
             Button("| Generate G |") {
                 
                 self.colorG = green
-                
             }
             
             Spacer()
             
-            Text("Color B: \(self.colorB)")
+            Text("Color B: \(self.colorB)").foregroundColor(Color.blue)
             
             Button("| Generate B |") {
                 
                 self.colorB = blue
-                
             }
             
             Spacer()
-            
         }
-        
     }
 }
 
