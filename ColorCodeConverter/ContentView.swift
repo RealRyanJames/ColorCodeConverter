@@ -95,75 +95,21 @@ struct ContentView: View {
     
     var body: some View {
         
-        
         Spacer()
         
         VStack {
             
-            Text(isReleased ? String(name.nameOfUser.uppercased()) : String("No User Found"))
-                .padding()
-        }
-        
-        Group {
-            
-            let i = 0
-        
-            HStack {
-                
-                Text("\(i + 1): Red")
-                Text("\(i + 2): Green")
-                Text("\(i + 3): Blue")
-                    .padding()
-            }
-        }
-        
-        Text("Hex Conversion App UI".uppercased()).foregroundColor(.white)
-            .font(.title)
-            .bold()
-            .padding()
-            .overlay(RoundedRectangle(cornerRadius: 10)
-                .stroke(.white, lineWidth: 4)
-            )
-        
-        let col = RandomnessColored()
-        
-        if (col.Get() == "red") {
-            
-            Text("Your Current Version: v1.0.0")
-                .font(.title2)
+            Text("Hex Conversion App UI".uppercased()).foregroundColor(.white)
+                .font(.system(size: 29))
                 .bold()
                 .padding()
-                .foregroundColor(.red)
         }
         
-        else if (col.Get() == "blue") {
-            
-            Text("Your Current Version: v1.0.0")
-                .font(.title2)
-                .bold()
-                .padding()
-                .foregroundColor(.blue)
-        }
-        
-        
-        else {
-            
-            if (col.Get() == "green") {
-                
-                Text("Your Current Version: v1.0.0")
-                    .font(.title2)
-                    .bold()
-                    .padding()
-                    .foregroundColor(.green)
-            }
-        }
-        
-        
-        Text(isReleased ? "Show" : "Hide")
-        
+        Text(isReleased ? "Show".uppercased() : "Hide".uppercased()).font(.title2)
+            .padding(20)
         
         HStack {
-            
+        
             Toggle(isOn: $isReleased) {
                 
                 if (isReleased) {
@@ -178,8 +124,8 @@ struct ContentView: View {
                             .foregroundColor(Color.blue)
                     }
                 }
-                
             }}.toggleStyle(.checkbox)
+        
         
         Spacer()
         
@@ -219,8 +165,8 @@ struct ContentView: View {
             Text(isReleased ? "Running: " +  String(isRunning) : "Not Running: " + String(isRunning))
                 .padding()
         }
+        
     }
-    
 }
 
 #Preview {
